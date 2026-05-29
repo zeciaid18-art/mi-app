@@ -1,0 +1,46 @@
+<div class="container py-5 mb-5">
+  
+  <!-- Encabezado de la Página -->
+  <div class="text-center mb-5">
+    <h2 class="display-5 fw-bold" style="color: #ff1493;">Ofertas Exclusivas</h2>
+    <p class="lead text-muted">Aprovecha nuestros descuentos especiales por tiempo limitado. ¡No te quedes sin tu termo favorito!</p>
+  </div>
+
+  <!-- Grilla de Productos en Oferta -->
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let producto of productosEnOferta">
+      <div class="card h-100 border-0 shadow-sm position-relative" style="border-radius: 20px; overflow: hidden;">
+        
+        <!-- Etiqueta de Descuento flotante -->
+        <span class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-danger fw-bold px-3 py-2 fs-6 shadow-sm">
+          {{ producto.descuento }}
+        </span>
+
+        <!-- Contenedor de la Imagen -->
+        <div class="text-center p-4" style="background-color: #fff0f5; display: flex; align-items: center; justify-content: center; height: 250px;">
+          <img [src]="producto.imagen" [alt]="producto.nombre" class="img-fluid" style="max-height: 200px; object-fit: contain;">
+        </div>
+
+        <!-- Cuerpo de la Tarjeta y Precios -->
+        <div class="card-body text-center d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="card-title fw-bold text-dark mb-2">{{ producto.nombre }}</h5>
+            <div class="mb-3">
+              <span class="text-muted text-decoration-line-through me-2 fs-5">S/ {{ producto.precioOriginal.toFixed(2) }}</span>
+              <span class="fw-bold fs-4" style="color: #ff1493;">S/ {{ producto.precioOferta.toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <!-- Botón de Acción -->
+          <div class="d-grid mt-3">
+            <button class="btn btn-lg text-white fw-bold shadow-sm" style="background-color: #ff1493; border-radius: 25px; padding: 10px;">
+              Agregar al Carrito 🛒
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,108 @@
+<div class="container py-5 mb-5">
+  
+  <div class="row">
+    <!-- Menú Lateral -->
+    <div class="col-lg-4 mb-4">
+      <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+        <div class="card-body p-4 text-center" style="background-color: #fff0f5;">
+
+          <div class="shadow-sm mb-3 mx-auto" style="width: 110px; height: 110px; border-radius: 50%; overflow: hidden; border: 3px solid #ffb6c1; background-color: #fff;">
+  <img src="/assets/images/logo.png" alt="Perfil de Zecia" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <h4 class="fw-bold text-dark">{{ usuario.nombre }}</h4>
+          <p class="text-muted mb-0">Cliente Pinky VIP</p>
+        </div>
+        
+        <div class="list-group list-group-flush">
+          <a href="#" class="list-group-item list-group-item-action py-3 fw-semibold text-dark active" style="background-color: #ff1493; border-color: #ff1493; color: white !important;">
+             Mi Perfil
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 fw-semibold text-dark">
+            Mis Pedidos
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 fw-semibold text-dark">
+            Configuración
+          </a>
+          <a href="#" class="list-group-item list-group-item-action py-3 fw-semibold text-danger">
+            Cerrar Sesión
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+
+      <div class="card border-0 shadow-sm mb-4" style="border-radius: 20px;">
+        <div class="card-body p-4 p-md-5">
+          <h4 class="fw-bold mb-4" style="color: #ff1493;">Datos Personales</h4>
+          
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="text-muted small fw-semibold">Nombre Completo</label>
+              <p class="fs-6 text-dark border-bottom pb-2">{{ usuario.nombre }}</p>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small fw-semibold">Correo Electrónico</label>
+              <p class="fs-6 text-dark border-bottom pb-2">{{ usuario.email }}</p>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small fw-semibold">Teléfono</label>
+              <p class="fs-6 text-dark border-bottom pb-2">{{ usuario.telefono }}</p>
+            </div>
+            <div class="col-md-6">
+              <label class="text-muted small fw-semibold">Dirección de Envío</label>
+              <p class="fs-6 text-dark border-bottom pb-2">{{ usuario.direccion }}</p>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button class="btn text-white fw-bold shadow-sm px-4" style="background-color: #ff69b4; border-radius: 20px;">
+              Editar Perfil
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card border-0 shadow-sm" style="border-radius: 20px;">
+        <div class="card-body p-4 p-md-5">
+          
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold mb-0" style="color: #ff1493;">Últimos Pedidos</h4>
+            
+            <button (click)="probarAgregarPedido()" class="btn btn-sm text-white fw-bold shadow-sm" style="background-color: #11caa0; border-radius: 15px; padding: 8px 15px;">
+              + Simular Nueva Compra
+            </button>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead class="table-light text-muted">
+                <tr>
+                  <th scope="col" class="fw-semibold rounded-start">Nº Pedido</th>
+                  <th scope="col" class="fw-semibold">Fecha</th>
+                  <th scope="col" class="fw-semibold">Estado</th>
+                  <th scope="col" class="fw-semibold rounded-end text-end">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let pedido of pedidos">
+                  <td class="fw-bold text-dark">{{ pedido.id }}</td>
+                  <td>{{ pedido.fecha }}</td>
+                  <td>
+                    <span class="badge rounded-pill" 
+                          [ngClass]="{'bg-success': pedido.estado === 'Entregado', 'bg-warning text-dark': pedido.estado === 'En camino', 'bg-primary': pedido.estado === 'Procesando'}">
+                      {{ pedido.estado }}
+                    </span>
+                  </td>
+                  <td class="text-end fw-bold text-dark">S/ {{ pedido.total.toFixed(2) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

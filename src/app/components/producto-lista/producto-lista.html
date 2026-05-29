@@ -1,0 +1,12 @@
+<div class="productos-grid">
+  <div class="producto-card" *ngFor="let termo of termos">
+    <div class="producto-img">
+      <img [src]="'assets/images/' + termo.img" [alt]="termo.nombre">
+    </div>
+    <div class="producto-info">
+      <h3>{{ termo.nombre }}</h3>
+      <p class="precio">S/. {{ termo.precio.toFixed(2) }}</p>
+      <button class="btn-comprar" (click)="añadir(termo)">Agregar al Carrito</button>
+    </div>
+  </div>
+</div>

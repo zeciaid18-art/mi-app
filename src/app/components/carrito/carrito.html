@@ -1,0 +1,9 @@
+<div class="carrito-container">
+  <h3>Tu Pedido</h3>
+  <ul>
+    <li *ngFor="let item of carritoService.obtenerItems()">
+      {{ item.nombre }} - S/ {{ item.precio }}
+    </li>
+  </ul>
+  <button (click)="carritoService.removerUltimo()">Eliminar último</button>
+</div>

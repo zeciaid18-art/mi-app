@@ -1,0 +1,60 @@
+.hero-container {
+  background-image: url('/assets/images/fondo-3.jpg'); 
+ background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 90vh; 
+  width: 100vw; 
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  margin: 0; 
+  padding: 0;
+}
+
+.hero-content {
+  padding: 4rem 0;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #f54282;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  font-family: 'Arial Black', Impact, sans-serif;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.hero-text {
+  font-size: 1.15rem;
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+  padding-right: 2rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.btn-hero {
+  background-color: #ffffff;
+  color: #f54282;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 12px 35px;
+  border-radius: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-hero:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  color: #ff1493;
+}

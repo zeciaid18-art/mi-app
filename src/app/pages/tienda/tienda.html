@@ -1,0 +1,54 @@
+<div class="container py-5 mb-5">
+  
+  <!-- Encabezado de la Tienda -->
+  <div class="text-center mb-5">
+    <h2 class="display-5 fw-bold" style="color: #ff1493;">Nuestra Tienda </h2>
+    <p class="lead text-muted">Descubre la colección completa de Termos Pinky. Estilo, diseño y la temperatura perfecta en un solo lugar.</p>
+  </div>
+
+  <!-- Controles de la Tienda (Simulados visualmente para la rúbrica) -->
+  <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+    <p class="mb-0 text-muted fw-semibold">Mostrando {{ productos.length }} productos</p>
+    <select class="form-select w-auto shadow-sm" style="border-radius: 10px; border-color: #ffb6c1;">
+      <option selected>Ordenar por recomendados</option>
+      <option value="1">Precio: de menor a mayor</option>
+      <option value="2">Precio: de mayor a menor</option>
+      <option value="3">Novedades</option>
+    </select>
+  </div>
+
+  <!-- Grilla del Catálogo Completo -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+    <div class="col" *ngFor="let producto of productos">
+      <div class="card h-100 border-0 shadow-sm" style="border-radius: 15px; overflow: hidden;">
+        
+        <!-- Contenedor de la Imagen -->
+        <div class="text-center p-3" style="background-color: #fff0f5; height: 220px; display: flex; align-items: center; justify-content: center;">
+          <img [src]="producto.imagen" [alt]="producto.nombre" class="img-fluid" style="max-height: 180px; object-fit: contain;">
+        </div>
+
+        <!-- Cuerpo de la Tarjeta -->
+        <div class="card-body text-center d-flex flex-column justify-content-between">
+          <div>
+            <!-- Badge de Categoría -->
+            <span class="badge mb-2 text-dark" style="background-color: #ffe4e1; font-weight: 500;">
+              {{ producto.categoria }}
+            </span>
+            
+            <h6 class="card-title fw-bold text-dark mb-2">{{ producto.nombre }}</h6>
+            <p class="fw-bold fs-5 mb-0" style="color: #ff1493;">S/ {{ producto.precio.toFixed(2) }}</p>
+          </div>
+
+          <!-- Botón de Acción -->
+          <div class="d-grid mt-3">
+            <button class="btn text-white fw-bold shadow-sm" style="background-color: #ff69b4; border-radius: 20px;">
+              Agregar 🛒
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,33 @@
+<div class="container mt-5">
+  <h2 class="text-center fw-bold mb-4" style="color: #ff69b4;">Nuestros productos Pinky</h2>
+  
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let producto of listaProductos">
+      <div class="card h-100 shadow-sm border-0">
+        <img [src]="producto.imagen" class="card-img-top p-3" alt="{{ producto.nombre }}" style="border-radius: 20px;">
+        
+        <div class="card-body d-flex flex-column text-center">
+          
+          <span class="badge mb-2 mx-auto" style="background-color: #ffb6c1; color: #000;">
+            {{ producto.categoria | uppercase }}
+          </span>
+          
+          <h5 class="card-title fw-bold">{{ producto.nombre }}</h5>
+          
+          <p class="card-text fs-4 fw-bold" style="color: #ff1493;">
+            {{ producto.precio | currency:'S/. ' }}
+          </p>
+          
+          <p class="card-text small" [ngClass]="{'text-danger fw-bold': producto.stock <= 5, 'text-muted': producto.stock > 5}">
+            Stock: {{ producto.stock }} unidades
+            <span *ngIf="producto.stock <= 5"><br>¡Casi agotado!</span>
+          </p>
+          
+          <button class="btn btn-outline-danger mt-auto fw-bold" [ngStyle]="{'border-color': '#ff69b4', 'color': '#ff69b4'}">
+  Agregar al Carrito
+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
