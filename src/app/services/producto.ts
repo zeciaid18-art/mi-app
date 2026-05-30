@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class ProductoService {
   // Esta es la ruta de tu JSON Server
-  private apiUrl = 'http://localhost:3000/productos';
+  private apiUrl = 'https://6a1a2b85489e4715751aca8d.mockapi.io/productos';
 
   constructor(private http: HttpClient) { }
 
